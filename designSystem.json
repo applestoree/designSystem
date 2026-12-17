@@ -1,0 +1,120 @@
+{
+  "metadata": {"name": "D TRX", "description": "Design system untuk aplikasi web", "status": "draft", "language": "id-ID"},
+  "foundations": {"description": "Fondasi desain modern dan profesional", "visualStyle": "modern-professional", "density": "compact"},
+  "tokens": {"description": "Design tokens terpusat", "namingConvention": "semantic", "categories": ["color", "typography", "spacing", "layout", "border", "shadow", "motion"]},
+  "themes": {"description": "Dukungan light dan dark theme", "supported": ["light", "dark"], "default": "light", "switching": "user-or-system-preference"},
+  "typography": {"description": "Satu font untuk seluruh interface", "fontStrategy": "single-font", "fontFamily": "system-ui", "note": "Font brand belum ditentukan; system-ui digunakan sebagai fallback aman."},
+  "colors": {"description": "Palet warna baru untuk produk", "strategy": "generated-palette", "semanticRoles": ["primary", "secondary", "surface", "background", "text", "border", "focus"], "note": "Kode warna final perlu dibuat setelah arah brand disetujui."},
+  "spacing": {"description": "Sistem spacing berbasis kelipatan 4", "baseUnit": 4, "scale": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64]},
+  "layout": {
+    "description": "Grid, container, dan struktur AppLayout untuk aplikasi web responsive",
+    "container": "full-width",
+    "grid": "12-column-desktop-adaptive",
+    "contentDensity": "compact",
+    "appLayout": {
+      "display": "flex",
+      "flexDirection": "column",
+      "height": "100vh",
+      "overflow": "hidden",
+      "required": true,
+      "regions": ["header", "mainContent", "bottomRegion"],
+      "pageType": {
+        "mainPage": "BottomNav",
+        "standalonePage": "BottomAction"
+      }
+    },
+    "header": {
+      "height": "56px",
+      "position": "static",
+      "sticky": false,
+      "paddingInline": "16px",
+      "alignment": "logo-left-controls-right"
+    },
+    "mainContent": {
+      "flex": "1 1 auto",
+      "minHeight": "0",
+      "padding": "16px",
+      "overflowX": "hidden",
+      "overflowY": "auto",
+      "sectionGap": "16px",
+      "alignment": "flex-start",
+      "minPageHeight": "100%",
+      "loadingState": "skeleton",
+      "emptyState": "page-specific",
+      "errorState": "centered",
+      "paddingBottom": "bottomRegionHeight + 16px"
+    },
+    "bottomRegion": {
+      "display": "flex",
+      "height": "auto",
+      "minHeight": "56px",
+      "position": "static",
+      "safeArea": true,
+      "heightMode": "content-plus-safe-area",
+      "boxSizing": "border-box",
+      "themeAware": true,
+      "hiddenWhenOverlayOpen": true,
+      "visibility": {
+        "default": "visible",
+        "whenOverlayOpen": "hidden"
+      },
+      "exclusiveRendering": true,
+      "rule": "BottomNav XOR BottomAction"
+    }
+  },
+  "breakpoints": {"description": "Responsive settings untuk web responsive", "strategy": "content-driven", "values": {"mobile": "0px", "tablet": "768px", "desktop": "1024px", "wide": "1440px"}},
+  "borders": {"description": "Border dengan radius kecil", "radiusStyle": "small", "radius": {"sm": 4, "md": 6, "lg": 8}, "borderWidth": 1},
+  "shadows": {"description": "Tanpa shadow sebagai gaya default", "strategy": "border-first", "levels": {"none": "none"}},
+  "icons": {"description": "Icon outline dengan ukuran dan stroke konsisten", "style": "outline", "library": "to-be-selected", "note": "Library icon belum ditentukan pada jawaban Step 15."},
+  "assets": {"description": "Logo dan ilustrasi untuk brand D TRX", "logo": "to-be-provided", "illustrations": "to-be-defined"},
+  "components": {"description": "Komponen UI dasar dan lanjutan", "scope": "all-core-and-advanced-components", "required": ["button", "input", "form", "card", "modal", "dropdown", "toast", "table", "navigation", "tabs"], "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"]},
+  "patterns": {"description": "UI patterns untuk aplikasi web", "required": ["form-validation", "data-display", "feedback", "empty-state", "error-state"]},
+  "navigation": {
+    "description": "Bottom navigation untuk mainPage",
+    "pattern": "bottom-navigation",
+    "responsiveBehavior": "adapt-to-available-space",
+    "bottomNav": {
+      "height": "56px",
+      "visibleOn": ["mainPage"],
+      "alwaysVisible": true,
+      "visibilityException": "hidden-when-overlay-open",
+      "maxItems": 5,
+      "iconOnly": true,
+      "activeState": "icon-and-color",
+      "interaction": "light-page-transition",
+      "hiddenWhenOverlayOpen": true,
+      "accessibility": {
+        "iconOnly": true,
+        "ariaLabelRequired": true,
+        "minimumTouchTarget": "44px"
+      }
+    }
+  },
+  "motion": {"description": "Animation ringan dan cepat", "style": "subtle-fast", "duration": {"fast": "120ms", "normal": "200ms", "slow": "300ms"}, "reducedMotion": "respect-user-preference"},
+  "accessibility": {"description": "Accessibility dengan target WCAG 2.2 AA", "standard": "WCAG-2.2-AA", "requirements": ["keyboard-navigation", "visible-focus-state", "sufficient-color-contrast", "semantic-html", "screen-reader-labels", "reduced-motion-support"]},
+  "guidelines": {"description": "Aturan penggunaan komponen, token, dan pola UI", "rules": ["Gunakan semantic token daripada nilai warna langsung.", "Gunakan spacing dari skala kelipatan 4.", "Sediakan state default, hover, focus, active, disabled, loading, dan error.", "Pastikan semua interaksi dapat digunakan dengan keyboard.", "Gunakan empty state dan error state pada alur data."]},
+  "platforms": {"description": "Web responsive", "supported": ["web"], "responsive": true},
+  "bottomAction": {
+    "description": "Bottom action untuk standalonePage",
+    "visibleOn": ["standalonePage"],
+    "alwaysVisible": true,
+    "height": "auto",
+    "minHeight": "56px",
+    "padding": "16px",
+    "boxSizing": "border-box",
+    "safeArea": true,
+    "layout": "secondary-left-primary-right",
+    "buttonWidth": "equal",
+    "loading": "disable-primary-show-indicator",
+    "error": "inline-message-and-toast",
+    "success": "toast-then-navigate",
+    "invalidForm": "show-errors-and-scroll-to-first",
+    "minimumButtonTouchTarget": "44px",
+    "unsavedChanges": {
+      "showConfirmation": true,
+      "actions": ["save", "leave"],
+      "saveFailure": "stay-and-show-error"
+    }
+  },
+  "acceptanceCriteria": {"description": "Kriteria penerimaan design system", "requirements": ["Semua section utama terdokumentasi.", "Semua token dan komponen memiliki aturan penggunaan.", "Komponen memiliki state utama dan contoh penggunaan.", "Design system memenuhi target WCAG 2.2 AA.", "Light dan dark theme dapat digunakan secara konsisten."]}
+}
