@@ -1,5 +1,18 @@
 {
   "metadata": {"name": "D TRX", "description": "Design system untuk aplikasi web", "status": "draft", "language": "id-ID"},
+  "framework": {
+    "name": "React",
+    "type": "frontend-framework",
+    "componentModel": "functional-components",
+    "styling": "CSS-compatible",
+    "implementation": {
+      "layoutComponent": "AppLayout",
+      "navigationComponents": ["BottomNav", "BottomAction"],
+      "stateDrivenRendering": true,
+      "pageTypes": ["mainPage", "standalonePage"]
+    },
+    "version": "to-be-defined"
+  },
   "foundations": {"description": "Fondasi desain modern dan profesional", "visualStyle": "modern-professional", "density": "compact"},
   "tokens": {"description": "Design tokens terpusat", "namingConvention": "semantic", "categories": ["color", "typography", "spacing", "layout", "border", "shadow", "motion"]},
   "themes": {"description": "Dukungan light dan dark theme", "supported": ["light", "dark"], "default": "light", "switching": "user-or-system-preference"},
