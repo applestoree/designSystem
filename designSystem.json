@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "name": "D TRX",
+    "name": "TRX Apps",
     "description": "Design system untuk aplikasi web",
     "status": "draft",
     "language": "id-ID"
@@ -186,10 +186,10 @@
     "note": "Library icon belum ditentukan pada jawaban Step 15."
   },
   "assets": {
-    "description": "Logo dan ilustrasi untuk brand D TRX",
+    "description": "Logo dan ilustrasi untuk brand TRX Apps",
     "logo": "https://jhpbtooefyzdndstlzva.supabase.co/storage/v1/object/public/apple/logo.png",
     "illustrations": "to-be-defined",
-    "logoAlt": "D TRX",
+    "logoAlt": "TRX Apps",
     "logoUsage": "App logo untuk header, favicon, dan brand touchpoint; gunakan alt text yang bermakna pada konteks non-dekoratif."
   },
   "components": {
