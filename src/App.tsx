@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import {
   ArrowRight, Check, Heart, Home, Moon, Search, ShoppingBag,
   SlidersHorizontal, Sun, UserRound, X,
@@ -79,7 +80,7 @@ function App() {
   );
 }
 
-function NavItem({ active, label, icon, onClick }: { active: boolean; label: string; icon: React.ReactNode; onClick: () => void }) {
+function NavItem({ active, label, icon, onClick }: { active: boolean; label: string; icon: ReactNode; onClick: () => void }) {
   return <button className={active ? 'nav-item active' : 'nav-item'} onClick={onClick} aria-label={label} aria-current={active ? 'page' : undefined}>{icon}<span>{label}</span></button>;
 }
 
