@@ -1,9 +1,13 @@
 {
   "metadata": {
-    "name": "TRX Apps",
+    "name": "TRX Apps Design System",
     "description": "Design system untuk aplikasi web",
-    "status": "draft",
-    "language": "id-ID"
+    "status": "stable-draft",
+    "language": "id-ID",
+    "schemaVersion": "1.0.0",
+    "version": "1.0.0",
+    "owner": "TRX Apps",
+    "lastUpdated": "2026-12-18"
   },
   "framework": {
     "name": "React",
@@ -22,7 +26,7 @@
         "standalonePage"
       ]
     },
-    "version": "to-be-defined"
+    "version": "React 18+"
   },
   "foundations": {
     "description": "Fondasi desain modern dan profesional",
@@ -52,29 +56,101 @@
     "switching": "user-or-system-preference"
   },
   "typography": {
-    "description": "Satu font untuk seluruh interface",
-    "fontStrategy": "single-font",
-    "fontFamily": "system-ui",
-    "note": "Font brand belum ditentukan; system-ui digunakan sebagai fallback aman."
+    "description": "Skala tipografi semantic untuk interface web responsive",
+    "fontStrategy": "system-font-stack",
+    "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "scale": {
+      "xs": {
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 400
+      },
+      "sm": {
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "md": {
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      },
+      "lg": {
+        "fontSize": "18px",
+        "lineHeight": "28px",
+        "fontWeight": 600
+      },
+      "xl": {
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "fontWeight": 700
+      },
+      "display": {
+        "fontSize": "32px",
+        "lineHeight": "40px",
+        "fontWeight": 700
+      }
+    },
+    "usage": {
+      "body": "md",
+      "caption": "xs",
+      "label": "sm",
+      "heading": "lg",
+      "title": "xl",
+      "display": "display"
+    }
   },
   "colors": {
-    "description": "Palet warna baru untuk produk",
-    "strategy": "generated-palette",
+    "description": "Palet semantic untuk light dan dark theme",
+    "strategy": "semantic-tokens",
     "semanticRoles": [
       "primary",
       "secondary",
       "surface",
       "background",
       "text",
+      "mutedText",
       "border",
-      "focus"
+      "focus",
+      "success",
+      "warning",
+      "danger"
     ],
-    "note": "Kode warna final perlu dibuat setelah arah brand disetujui."
+    "themes": {
+      "light": {
+        "primary": "#2563EB",
+        "secondary": "#64748B",
+        "surface": "#FFFFFF",
+        "background": "#F8FAFC",
+        "text": "#0F172A",
+        "mutedText": "#475569",
+        "border": "#CBD5E1",
+        "focus": "#2563EB",
+        "success": "#15803D",
+        "warning": "#A16207",
+        "danger": "#B91C1C"
+      },
+      "dark": {
+        "primary": "#60A5FA",
+        "secondary": "#94A3B8",
+        "surface": "#1E293B",
+        "background": "#0F172A",
+        "text": "#F8FAFC",
+        "mutedText": "#CBD5E1",
+        "border": "#475569",
+        "focus": "#60A5FA",
+        "success": "#4ADE80",
+        "warning": "#FACC15",
+        "danger": "#F87171"
+      }
+    },
+    "contrastRequirement": "WCAG 2.2 AA; verify text and interactive state combinations with automated contrast tests"
   },
   "spacing": {
     "description": "Sistem spacing berbasis kelipatan 4",
     "baseUnit": 4,
     "scale": [
+      0,
       4,
       8,
       12,
@@ -166,29 +242,43 @@
     "description": "Border dengan radius kecil",
     "radiusStyle": "small",
     "radius": {
+      "none": 0,
       "sm": 4,
       "md": 6,
-      "lg": 8
+      "lg": 8,
+      "xl": 12,
+      "full": 9999
     },
-    "borderWidth": 1
+    "borderWidth": {
+      "thin": "1px",
+      "medium": "2px"
+    }
   },
   "shadows": {
-    "description": "Tanpa shadow sebagai gaya default",
-    "strategy": "border-first",
+    "description": "Shadow minimal dan tokenized",
     "levels": {
-      "none": "none"
+      "none": "none",
+      "sm": "0 1px 2px rgb(15 23 42 / 0.08)",
+      "md": "0 4px 12px rgb(15 23 42 / 0.12)"
     }
   },
   "icons": {
     "description": "Icon outline dengan ukuran dan stroke konsisten",
     "style": "outline",
-    "library": "to-be-selected",
-    "note": "Library icon belum ditentukan pada jawaban Step 15."
+    "library": "lucide-react",
+    "version": "^0.468.0",
+    "sizes": {
+      "sm": "16px",
+      "md": "20px",
+      "lg": "24px"
+    },
+    "strokeWidth": 2,
+    "usage": "Gunakan aria-hidden untuk icon dekoratif dan aria-label untuk kontrol icon-only."
   },
   "assets": {
     "description": "Logo dan ilustrasi untuk brand TRX Apps",
     "logo": "https://jhpbtooefyzdndstlzva.supabase.co/storage/v1/object/public/apple/logo.png",
-    "illustrations": "to-be-defined",
+    "illustrations": "optional-external-assets",
     "logoAlt": "TRX Apps",
     "logoUsage": "App logo untuk header, favicon, dan brand touchpoint; gunakan alt text yang bermakna pada konteks non-dekoratif."
   },
@@ -215,7 +305,17 @@
       "disabled",
       "loading",
       "error"
-    ]
+    ],
+    "contract": "Each component must document props, semantic HTML, keyboard behavior, visual states, and responsive behavior.",
+    "stateDefinitions": {
+      "default": "normal interactive state",
+      "hover": "pointer hover state",
+      "focus": "keyboard or programmatic focus state",
+      "active": "pressed or selected state",
+      "disabled": "not interactive",
+      "loading": "operation in progress",
+      "error": "invalid or failed state"
+    }
   },
   "patterns": {
     "description": "UI patterns untuk aplikasi web",
@@ -1021,6 +1121,10 @@
       "normal": "200ms",
       "slow": "300ms"
     },
+    "easing": {
+      "standard": "cubic-bezier(0.2,0,0,1)",
+      "emphasized": "cubic-bezier(0.2,0,0,1)"
+    },
     "reducedMotion": "respect-user-preference"
   },
   "accessibility": {
@@ -1033,7 +1137,14 @@
       "semantic-html",
       "screen-reader-labels",
       "reduced-motion-support"
-    ]
+    ],
+    "testing": [
+      "axe-core automated checks",
+      "keyboard-only manual checks",
+      "contrast checks",
+      "screen-reader smoke tests"
+    ],
+    "minimumTouchTarget": "44px"
   },
   "guidelines": {
     "description": "Aturan penggunaan komponen, token, dan pola UI",
@@ -1042,7 +1153,11 @@
       "Gunakan spacing dari skala kelipatan 4.",
       "Sediakan state default, hover, focus, active, disabled, loading, dan error.",
       "Pastikan semua interaksi dapat digunakan dengan keyboard.",
-      "Gunakan empty state dan error state pada alur data."
+      "Gunakan empty state dan error state pada alur data.",
+      "Gunakan token semantic melalui CSS custom properties, bukan nilai warna langsung.",
+      "Jangan gunakan icon-only control tanpa accessible name.",
+      "Hormati prefers-reduced-motion dan prefers-color-scheme.",
+      "Validasi input di client untuk feedback dan di server untuk keamanan."
     ]
   },
   "platforms": {
@@ -1086,7 +1201,52 @@
       "Semua token dan komponen memiliki aturan penggunaan.",
       "Komponen memiliki state utama dan contoh penggunaan.",
       "Design system memenuhi target WCAG 2.2 AA.",
-      "Light dan dark theme dapat digunakan secara konsisten."
+      "Light dan dark theme dapat digunakan secara konsisten.",
+      "Semua token memiliki nilai konkret atau aturan derivasi yang terdokumentasi.",
+      "Schema version dan framework version ditetapkan.",
+      "Tidak ada placeholder pada bagian wajib.",
+      "Logo aplikasi memiliki URL, alt text, dan usage guidance.",
+      "Kontrak dapat dipakai sebagai sumber pembuatan CSS variables dan React component documentation."
+    ]
+  },
+  "focus": {
+    "outline": "2px solid {color.focus}",
+    "outlineOffset": "2px",
+    "minimumTarget": "44px"
+  },
+  "zIndex": {
+    "base": 0,
+    "sticky": 10,
+    "dropdown": 20,
+    "modal": 30,
+    "toast": 40
+  },
+  "validation": {
+    "json": "Parse dengan JSON.parse sebelum dipublikasikan.",
+    "requiredSections": [
+      "metadata",
+      "framework",
+      "tokens",
+      "themes",
+      "typography",
+      "colors",
+      "spacing",
+      "layout",
+      "components",
+      "accessibility",
+      "acceptanceCriteria"
+    ],
+    "requiredChecks": [
+      "Tidak ada placeholder to-be-defined, to-be-selected, atau to-be-provided pada token dan asset wajib.",
+      "Semua route memiliki states loading, empty, dan error yang relevan.",
+      "Semua komponen interaktif memiliki state default, hover, focus, active, disabled, loading, dan error.",
+      "Semua kontrol memenuhi minimum touch target 44px.",
+      "Semua perubahan schema menaikkan schemaVersion sesuai semantic versioning."
+    ],
+    "implementationOutput": [
+      "CSS custom properties untuk colors, spacing, typography, borders, shadows, motion, dan zIndex.",
+      "React component documentation dan usage examples.",
+      "Automated JSON, accessibility, and contrast validation in CI."
     ]
   }
 }
